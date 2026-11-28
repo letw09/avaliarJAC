@@ -1,0 +1,26 @@
+:root {
+  --cor-fundo: #fdf0cd;
+  --cor-superficie: #f9f9f9bb;
+  --cor-texto: #24201d;
+  --cor-texto-suave: #615a54;
+  --cor-borda: #00000000;
+
+  --cor-primaria: #7c2d3a;
+  --cor-primaria-escura: #5d202b;
+  --cor-destaque: #2b85d9;
+  --cor-sucesso: #2f7d5b;
+  --cor-perigo: #e7d31d;
+
+  --fonte-corpo: "Segoe UI", Arial, sans-serif;
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 1rem;
+  --espaco-4: 1.5rem;
+  --espaco-5: 2.5rem;
+
+  --raio: 10px;
+  --sombra: 0 6px 18px rgba(29, 27, 26, 0.08);
+  --largura-maxima: 1100px;
+}

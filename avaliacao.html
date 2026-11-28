@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JAC XIII | Avaliar peça</title>
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/layout.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=5">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho__interno">
+      <p class="cabecalho__projeto">JAC · XIII edição</p>
+      <h1 class="cabecalho__titulo">Avaliar peça</h1>
+      <a class="cabecalho__voltar" href="index.html">← Todas as peças</a>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <section class="detalhe" id="detalhe"></section>
+
+    <section class="formulario-bloqueio" id="bloqueio-avaliacao" hidden>
+      <p>Você já avaliou esta peça. Não é possível fazer outra avaliação — apenas editar a existente.</p>
+      <div class="bloqueio__acoes">
+        <button class="botao" type="button" id="editar-avaliacao">Editar minha avaliação</button>
+        <button class="botao botao--secundario" type="button" id="exportar-avaliacao">Exportar PNG</button>
+      </div>
+    </section>
+
+    <form class="formulario" id="formulario-avaliacao">
+      <h2>Sua avaliação</h2>
+
+      <fieldset class="criterio">
+        <legend>Nota geral da peça</legend>
+        <div class="estrelas" data-criterio="geral" role="group" aria-label="Nota geral"></div>
+        <output class="criterio__valor" data-valor="geral">0 de 5</output>
+      </fieldset>
+
+      <fieldset class="criterio">
+        <legend>Poster</legend>
+        <div class="estrelas" data-criterio="poster" role="group" aria-label="Nota do pôster"></div>
+        <output class="criterio__valor" data-valor="poster">0 de 5</output>
+      </fieldset>
+
+      <fieldset class="criterio">
+        <legend>Atuação</legend>
+        <div class="estrelas" data-criterio="atuacao" role="group" aria-label="Nota de atuação"></div>
+        <output class="criterio__valor" data-valor="atuacao">0 de 5</output>
+      </fieldset>
+
+      <fieldset class="criterio">
+        <legend>Concepção Cênica</legend>
+        <div class="estrelas" data-criterio="cenario" role="group" aria-label="Nota de concepção cênica"></div>
+        <output class="criterio__valor" data-valor="cenario">0 de 5</output>
+      </fieldset>
+
+      <fieldset class="criterio">
+        <legend>Adequação à Trama Proposta</legend>
+        <div class="estrelas" data-criterio="trama" role="group" aria-label="Nota de adequação à trama proposta"></div>
+        <output class="criterio__valor" data-valor="trama">0 de 5</output>
+      </fieldset>
+
+      <label class="campo campo--texto">
+        <span>Autor (opcional)</span>
+        <input id="autor" name="autor" type="text" maxlength="80" placeholder="Deixe em branco para Anônimo">
+      </label>
+
+      <label class="campo campo--texto">
+        <span>Resenha</span>
+        <textarea id="resenha" name="resenha" rows="6" placeholder="Escreva sua resenha sobre a peça..."></textarea>
+      </label>
+
+      <button class="botao" type="submit">Salvar avaliação</button>
+      <button class="botao botao--secundario" type="button" id="cancelar-edicao" hidden>Cancelar edição</button>
+    </form>
+
+    <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/dados.js?v=6"></script>
+  <script src="js/utilitarios.js?v=4"></script>
+  <script src="js/avaliacao.js?v=6"></script>
+</body>
+</html>

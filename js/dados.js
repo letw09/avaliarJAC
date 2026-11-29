@@ -6,7 +6,7 @@ const pecas = [
     curso: "Telecomunicações",
     data: "2026-11-30",
     horario: "08:30",
-    poster: "imagens/posters/padrao-indisponivel.jpg"
+    poster: "imagens/posters/01-assim-como-ela.jpeg"
   },
   {
     id: 2,

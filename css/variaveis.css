@@ -1,18 +1,34 @@
 :root {
-  --cor-fundo: #fdf0cd;
-  --cor-superficie: #f9f9f9bb;
-  --cor-texto: #24201d;
-  --cor-texto-suave: #615a54;
-  --cor-borda: #00000000;
+  /* Paleta artística: vermelho, azul, amarelo e verde */
+  --vermelho: #d92d3a;
+  --vermelho-escuro: #a81f2b;
+  --azul: #2454c7;
+  --azul-escuro: #1a3f9c;
+  --amarelo: #ffc53d;
+  --amarelo-escuro: #e0a300;
+  --verde: #1c9e73;
+  --verde-escuro: #137353;
 
-  --cor-primaria: #7c2d3a;
-  --cor-primaria-escura: #5d202b;
-  --cor-destaque: #2b85d9;
-  --cor-sucesso: #2f7d5b;
-  --cor-perigo: #e7d31d;
+  --tinta: #171412;
+  --papel: #fff7e6;
+  --superficie: #fffdf7;
+  --suave: #6b6257;
 
-  --fonte-corpo: "Segoe UI", Arial, sans-serif;
-  --fonte-titulo: Georgia, "Times New Roman", serif;
+  --cor-fundo: var(--papel);
+  --cor-superficie: var(--superficie);
+  --cor-texto: var(--tinta);
+  --cor-texto-suave: var(--suave);
+  --cor-borda: var(--tinta);
+
+  --cor-primaria: var(--vermelho);
+  --cor-primaria-escura: var(--vermelho-escuro);
+  --cor-destaque: var(--azul);
+  --cor-sucesso: var(--verde-escuro);
+  --cor-perigo: var(--vermelho);
+  --cor-estrela: var(--amarelo);
+
+  --fonte-corpo: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --fonte-titulo: "Arial Black", "Segoe UI Black", "Segoe UI", sans-serif;
 
   --espaco-1: 0.25rem;
   --espaco-2: 0.5rem;
@@ -20,7 +36,9 @@
   --espaco-4: 1.5rem;
   --espaco-5: 2.5rem;
 
-  --raio: 10px;
-  --sombra: 0 6px 18px rgba(29, 27, 26, 0.08);
-  --largura-maxima: 1100px;
+  --raio: 14px;
+  --borda: 3px;
+  --sombra: 6px 6px 0 var(--tinta);
+  --sombra-pequena: 4px 4px 0 var(--tinta);
+  --largura-maxima: 1180px;
 }

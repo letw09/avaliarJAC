@@ -12,6 +12,31 @@ function obterParametro(nome) {
   return new URLSearchParams(window.location.search).get(nome);
 }
 
+function criar(tag, classe, texto) {
+  const no = document.createElement(tag);
+  if (classe) no.className = classe;
+  if (texto !== undefined) no.textContent = texto;
+  return no;
+}
+
+function avisar(texto, erro = false) {
+  const mensagem = document.getElementById("mensagem");
+  if (!mensagem) return;
+
+  mensagem.textContent = texto;
+  mensagem.classList.toggle("mensagem--erro", erro);
+  if (texto) mensagem.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function notaSegura(nota) {
+  return Number.isFinite(nota) ? nota : 0;
+}
+
+function autorDaAvaliacao(avaliacao) {
+  const autor = typeof avaliacao.autor === "string" ? avaliacao.autor.trim() : "";
+  return autor === "" ? "Anônimo" : autor;
+}
+
 const CHAVE_AVALIACOES = "jac-avaliacoes";
 
 function carregarAvaliacoes() {
@@ -42,19 +67,4 @@ function salvarAvaliacoes(todas) {
 function avaliacoesDaPeca(id) {
   const idNormalizado = Number(id);
   return carregarAvaliacoes().filter(a => a.idPeca === idNormalizado);
-}
-
-function mediaDasNotas(lista, criterios) {
-  const chaves = Array.isArray(criterios) ? criterios : [criterios];
-  const notas = [];
-
-  lista.forEach(avaliacao => {
-    chaves.forEach(chave => {
-      const nota = avaliacao.notas?.[chave];
-      if (Number.isFinite(nota)) notas.push(nota);
-    });
-  });
-
-  if (notas.length === 0) return 0;
-  return notas.reduce((total, nota) => total + nota, 0) / notas.length;
 }

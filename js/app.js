@@ -1,14 +1,6 @@
 const app = document.getElementById("app");
 const filtroCurso = document.getElementById("filtro-curso");
 const filtroPeriodo = document.getElementById("filtro-periodo");
-const CRITERIOS_MEDIA = ["geral", "poster", "atuacao", "cenario", "trama"];
-
-function criar(tag, classe, texto) {
-  const no = document.createElement(tag);
-  if (classe) no.className = classe;
-  if (texto !== undefined) no.textContent = texto;
-  return no;
-}
 
 function preencherFiltros() {
   const cursos = [...new Set(pecas.map(p => p.curso))].sort();
@@ -41,18 +33,14 @@ function criarCard(peca) {
   corpo.appendChild(criar("h2", "card__titulo", peca.nome));
   corpo.appendChild(criar("p", "card__meta", `${formatarData(peca.data)} · ${peca.horario}`));
   
-  const avaliacoes = avaliacoesDaPeca(peca.id);
-  const avaliada = avaliacoes.length > 0;
-  const media = mediaDasNotas(avaliacoes, CRITERIOS_MEDIA);
-  const mediaTexto = media.toLocaleString("pt-BR", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1
-  });
+  // Cada peça tem no máximo uma avaliação, então mostramos apenas a nota geral.
+  const avaliacao = avaliacoesDaPeca(peca.id)[0];
+  const notaGeral = Number.isFinite(avaliacao?.notas?.geral) ? avaliacao.notas.geral : 0;
+  const avaliada = notaGeral > 0;
 
-  const resumo = !avaliada
-    ? `${estrelasTexto(0)} · sem avaliação`
-    : `Média das notas ${estrelasTexto(media)} · ${mediaTexto}/5 · ` +
-      `${avaliacoes.length} avaliação${avaliacoes.length > 1 ? "ões" : ""}`;
+  const resumo = avaliada
+    ? `Nota geral: ${estrelasTexto(notaGeral)} ${notaGeral}/5`
+    : `${estrelasTexto(0)} · sem avaliação`;
 
   if (avaliada) {
     etiquetas.appendChild(criar("span", "etiqueta etiqueta--avaliada", "✓ Avaliada"));

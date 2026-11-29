@@ -4,7 +4,7 @@ function formatarData(iso) {
 }
 
 function estrelasTexto(nota) {
-  const inteira = Math.round(nota);
+  const inteira = Math.min(5, Math.max(0, Math.round(notaSegura(nota))));
   return "★".repeat(inteira) + "☆".repeat(5 - inteira);
 }
 
@@ -29,7 +29,22 @@ function avisar(texto, erro = false) {
 }
 
 function notaSegura(nota) {
-  return Number.isFinite(nota) ? nota : 0;
+  const numero = Number(nota);
+  return Number.isFinite(numero) ? numero : 0;
+}
+
+// As quatro notas escolhidas pelo avaliador. A nota geral é sempre derivada delas.
+const CRITERIOS_NOTAS = ["poster", "atuacao", "cenario", "trama"];
+
+function calcularNotaGeral(notas) {
+  if (!notas) return 0;
+
+  const valores = CRITERIOS_NOTAS.map(chave => notaSegura(notas[chave]));
+  return valores.reduce((total, nota) => total + nota, 0) / valores.length;
+}
+
+function formatarNota(nota) {
+  return notaSegura(nota).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 }
 
 function autorDaAvaliacao(avaliacao) {
@@ -44,12 +59,17 @@ function carregarAvaliacoes() {
     const dados = JSON.parse(localStorage.getItem(CHAVE_AVALIACOES));
     if (!Array.isArray(dados)) return [];
 
-    // Avaliações de versões anteriores podem ter o id da peça como texto.
-    // Normalizar aqui evita que "1" !== 1 e a avaliação pareça inexistente.
-    return dados.map(avaliacao => ({
-      ...avaliacao,
-      idPeca: Number(avaliacao.idPeca)
-    }));
+    return dados.map(avaliacao => {
+      const notas = avaliacao.notas && typeof avaliacao.notas === "object" ? avaliacao.notas : {};
+
+      // Avaliações de versões anteriores podem ter o id da peça e as notas como texto.
+      // Normalizar aqui evita que "1" !== 1 e que uma nota "5" seja lida como 0.
+      return {
+        ...avaliacao,
+        idPeca: Number(avaliacao.idPeca),
+        notas
+      };
+    });
   } catch {
     return [];
   }

@@ -1,14 +1,27 @@
-const notas = { geral: 0, poster: 0, atuacao: 0, cenario: 0, trama: 0 };
+const notas = { poster: 0, atuacao: 0, cenario: 0, trama: 0 };
 let indiceEmEdicao = null;
 
 let pecaAtual = null;
 let idPecaAtual = null;
 let formulario = null;
 let bloqueio = null;
-let botaoEditar = null;
-let botaoExportar = null;
 let botaoSalvar = null;
 let botaoCancelar = null;
+
+function atualizarNotaGeral() {
+  const geral = calcularNotaGeral(notas);
+  const estrelas = document.querySelector('[data-estrelas="geral"]');
+
+  if (estrelas) {
+    const inteiras = Math.min(5, Math.max(0, Math.round(geral)));
+    estrelas.querySelector(".estrelas__cheias").textContent = "★".repeat(inteiras);
+    estrelas.querySelector(".estrelas__vazias").textContent = "☆".repeat(5 - inteiras);
+    estrelas.setAttribute("aria-label", `Média das notas: ${formatarNota(geral)} de 5`);
+  }
+
+  const valor = document.querySelector('[data-valor="geral"]');
+  if (valor) valor.textContent = `${formatarNota(geral)} de 5`;
+}
 
 function definirNota(criterio, nota) {
   notas[criterio] = nota;
@@ -20,10 +33,11 @@ function definirNota(criterio, nota) {
   });
 
   document.querySelector(`[data-valor="${criterio}"]`).textContent = `${nota} de 5`;
+  atualizarNotaGeral();
 }
 
 function montarEstrelas() {
-  document.querySelectorAll(".estrelas").forEach(grupo => {
+  document.querySelectorAll(".estrelas[data-criterio]").forEach(grupo => {
     const criterio = grupo.dataset.criterio;
 
     for (let nota = 1; nota <= 5; nota++) {
@@ -50,6 +64,7 @@ function preencherFormulario(avaliacao) {
   Object.keys(notas).forEach(chave => {
     definirNota(chave, notaSegura(avaliacao.notas?.[chave]));
   });
+  atualizarNotaGeral();
 
   const autor = autorDaAvaliacao(avaliacao);
   document.getElementById("autor").value = autor === "Anônimo" ? "" : autor;
@@ -120,8 +135,8 @@ function iniciarFormulario(peca, idPeca) {
 
   formulario = document.getElementById("formulario-avaliacao");
   bloqueio = document.getElementById("bloqueio-avaliacao");
-  botaoEditar = document.getElementById("editar-avaliacao");
-  botaoExportar = document.getElementById("exportar-avaliacao");
+  const botaoEditar = document.getElementById("editar-avaliacao");
+  const botaoExportar = document.getElementById("exportar-avaliacao");
   botaoSalvar = formulario.querySelector('button[type="submit"]');
   botaoCancelar = document.getElementById("cancelar-edicao");
 
@@ -134,7 +149,7 @@ function iniciarFormulario(peca, idPeca) {
 
     if (faltamNotas || resenha === "") {
       const pendencias = [];
-      if (faltamNotas) pendencias.push("dê as cinco notas");
+      if (faltamNotas) pendencias.push("dê as quatro notas");
       if (resenha === "") pendencias.push("escreva uma resenha");
       avisar(`Avaliação não salva: ${pendencias.join(" e ")}.`, true);
       return;
@@ -147,7 +162,6 @@ function iniciarFormulario(peca, idPeca) {
     const registro = {
       idPeca: pecaAtual.id,
       criadoEm: anterior?.criadoEm || agora,
-      atualizadoEm: agora,
       autor,
       notas: { ...notas },
       resenha

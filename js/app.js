@@ -34,12 +34,13 @@ function criarCard(peca) {
   corpo.appendChild(criar("p", "card__meta", `${formatarData(peca.data)} · ${peca.horario}`));
   
   // Cada peça tem no máximo uma avaliação, então mostramos apenas a nota geral.
+  // Ela é a média das quatro notas, calculada a partir delas.
   const avaliacao = avaliacoesDaPeca(peca.id)[0];
-  const notaGeral = Number.isFinite(avaliacao?.notas?.geral) ? avaliacao.notas.geral : 0;
+  const notaGeral = calcularNotaGeral(avaliacao?.notas);
   const avaliada = notaGeral > 0;
 
   const resumo = avaliada
-    ? `Nota geral: ${estrelasTexto(notaGeral)} ${notaGeral}/5`
+    ? `Nota geral: ${estrelasTexto(notaGeral)} ${formatarNota(notaGeral)}/5`
     : `${estrelasTexto(0)} · sem avaliação`;
 
   if (avaliada) {

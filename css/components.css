@@ -35,26 +35,8 @@
   outline-offset: 3px;
 }
 
-.botao--azul { background: var(--azul); }
-.botao--azul:hover { background: var(--azul-escuro); }
-
-.botao--verde { background: var(--verde); }
-.botao--verde:hover { background: var(--verde-escuro); }
-
-.botao--amarelo { background: var(--amarelo); color: var(--tinta); }
-.botao--amarelo:hover { background: var(--amarelo-escuro); }
-
 .botao--secundario { background: var(--papel); color: var(--tinta); }
 .botao--secundario:hover { background: #f0e4c8; }
-
-.botao--perigo { background: var(--vermelho-escuro); }
-.botao--perigo:hover { background: #7d1620; }
-
-.botao--pequeno {
-  min-height: 40px;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.85rem;
-}
 
 .botao[hidden] {
   display: none;
@@ -301,7 +283,6 @@
 /* ---------- Formulário de avaliação ---------- */
 
 .formulario,
-.avaliacoes,
 .formulario-bloqueio {
   display: grid;
   gap: var(--espaco-3);
@@ -354,8 +335,7 @@
   font-weight: 700;
 }
 
-.bloqueio__acoes,
-.avaliacao__acoes {
+.bloqueio__acoes {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -445,6 +425,17 @@
   opacity: 0.8;
 }
 
+.estrelas--media {
+  gap: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 4px;
+  user-select: none;
+}
+
+.estrelas--media .estrelas__cheias { color: var(--tinta); }
+.estrelas--media .estrelas__vazias { color: var(--suave); }
+
 .criterio__valor {
   justify-self: center;
   padding: 0.2rem 0.55rem;
@@ -511,44 +502,6 @@
   border-color: var(--vermelho);
   background: #fff0f1;
   color: var(--vermelho-escuro);
-}
-
-/* ---------- Avaliações salvas ---------- */
-
-.avaliacao {
-  padding: var(--espaco-3);
-  border: var(--borda) solid var(--tinta);
-  border-radius: var(--raio);
-  background: var(--cor-superficie);
-  box-shadow: var(--sombra-pequena);
-}
-
-.avaliacao__cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--espaco-3);
-}
-
-.avaliacao__autor {
-  margin: 0;
-  font-weight: 800;
-}
-
-.avaliacao__notas {
-  color: var(--cor-texto-suave);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.avaliacao__texto {
-  white-space: pre-wrap;
-}
-
-.avaliacao--editando {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
 }
 
 /* ---------- Estado vazio ---------- */

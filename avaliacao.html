@@ -10,7 +10,7 @@
 
   <link rel="stylesheet" href="css/variaveis.css?v=2">
   <link rel="stylesheet" href="css/layout.css?v=4">
-  <link rel="stylesheet" href="css/components.css?v=8">
+  <link rel="stylesheet" href="css/components.css?v=12">
 </head>
 <body>
   <header class="cabecalho">
@@ -28,7 +28,7 @@
     <section class="detalhe" id="detalhe"></section>
 
     <section class="formulario-bloqueio" id="bloqueio-avaliacao" hidden>
-      <p>Você já avaliou esta peça. Não é possível fazer outra avaliação — apenas editar a existente.</p>
+      <p>Você já avaliou esta peça.</p>
       <div class="bloqueio__acoes">
         <button class="botao" type="button" id="editar-avaliacao">Editar minha avaliação</button>
         <button class="botao botao--secundario" type="button" id="exportar-avaliacao">Exportar PNG</button>
@@ -39,8 +39,10 @@
       <h2>Sua avaliação</h2>
 
       <fieldset class="criterio">
-        <legend>Nota geral da peça</legend>
-        <div class="estrelas" data-criterio="geral" role="group" aria-label="Nota geral"></div>
+        <legend>Nota geral (média das notas)</legend>
+        <div class="estrelas estrelas--media" data-estrelas="geral" role="img" aria-label="Média das notas">
+          <span class="estrelas__cheias"></span><span class="estrelas__vazias">☆☆☆☆☆</span>
+        </div>
         <output class="criterio__valor" data-valor="geral">0 de 5</output>
       </fieldset>
 
@@ -86,10 +88,10 @@
   </main>
 
   <script src="js/dados.js?v=6"></script>
-  <script src="js/utilitarios.js?v=6"></script>
+  <script src="js/utilitarios.js?v=8"></script>
   <script src="js/avaliacao/detalhes.js?v=1"></script>
-  <script src="js/avaliacao/formulario.js?v=1"></script>
-  <script src="js/avaliacao/exportar-png.js?v=1"></script>
+  <script src="js/avaliacao/formulario.js?v=5"></script>
+  <script src="js/avaliacao/exportar-png.js?v=2"></script>
   <script src="js/avaliacao.js?v=9"></script>
 </body>
 </html>

@@ -261,14 +261,14 @@ async function exportarAvaliacao(indiceGlobal, peca) {
     }
   }
 
-  const notaGeral = notaSegura(avaliacao.notas?.geral);
+  const notaGeral = calcularNotaGeral(avaliacao.notas);
   const seloY = infoY + 106;
   ctx.fillStyle = "#171412";
   caminhoArredondado(ctx, colunaX, seloY, colunaLargura, 44, 10);
   ctx.fill();
   ctx.fillStyle = "#ffc53d";
   ctx.font = 'bold 17px "Trebuchet MS", Arial, sans-serif';
-  ctx.fillText(`NOTA GERAL  ${estrelasTexto(notaGeral)}  ${notaGeral}/5`, colunaX + 14, seloY + 29);
+  ctx.fillText(`NOTA GERAL (MÉDIA)  ${estrelasTexto(notaGeral)}  ${formatarNota(notaGeral)}/5`, colunaX + 14, seloY + 29);
 
   CRITERIOS_EXPORTADOS.forEach(([chave, rotulo], indice) => {
     const y = seloY + 60 + indice * 42;

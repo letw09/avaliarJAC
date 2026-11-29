@@ -131,7 +131,7 @@ const pecas = [
     periodo: "P2 ",
     curso: "Informática",
     data: "2026-12-03",
-    horario: "11:30",
+    horario: "11:00",
     poster: "imagens/posters/15-hello-new-world.jpeg"
   },
   {

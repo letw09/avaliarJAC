@@ -1,7 +1,7 @@
 const pecas = [
   {
     id: 1,
-    nome: "Assim como ela",
+    nome: "Assim Como Ela",
     periodo: "P2 ",
     curso: "Telecomunicações",
     data: "2026-11-30",
@@ -127,7 +127,7 @@ const pecas = [
   },
   {
     id: 15,
-    nome: "Hello New World",
+    nome: "Hello, New World",
     periodo: "P2 ",
     curso: "Informática",
     data: "2026-12-03",
@@ -145,11 +145,11 @@ const pecas = [
   },
   {
     id: 17,
-    nome: "Capitães de Areia",
+    nome: "Capitães da Areia",
     periodo: "P3 ",
     curso: "Informática",
     data: "2026-12-04",
     horario: "08:30",
-    poster: "imagens/posters/17-capitaes-de-areia.jpg"
+    poster: "imagens/posters/17-capitaes-da-areia.jpg"
   }
 ];

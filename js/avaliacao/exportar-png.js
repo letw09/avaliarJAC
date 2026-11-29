@@ -321,7 +321,7 @@ async function exportarAvaliacao(indiceGlobal, peca) {
   ctx.fillStyle = "#fff7e6";
   ctx.font = '13px "Trebuchet MS", Arial, sans-serif';
   ctx.textAlign = "left";
-  ctx.fillText("JAC · XIII Mostra Interdisciplinar de Juventude Arte e Ciências", margem, rodapeY + 40);
+  ctx.fillText("JAC · XIII Mostra Interdisciplinar Juventude, Arte e Ciência", margem, rodapeY + 40);
   ctx.textAlign = "right";
   ctx.fillText(peca.curso || "", largura - margem, rodapeY + 40);
   ctx.textAlign = "left";

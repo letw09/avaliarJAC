@@ -87,7 +87,7 @@ const pecas = [
     curso: "Mecânica Industrial",
     data: "2026-12-02",
     horario: "10:00",
-    poster: "imagens/posters/padrao-indisponivel.jpg"
+    poster: "imagens/posters/10-gaiola-de-veludo.jpeg"
   },
   {
     id: 11,
@@ -123,7 +123,7 @@ const pecas = [
     curso: "Telecomunicações",
     data: "2026-12-03",
     horario: "10:00",
-    poster: "imagens/posters/padrao-indisponivel.jpg"
+    poster: "imagens/posters/14-maldito-seja.jpeg"
   },
   {
     id: 15,

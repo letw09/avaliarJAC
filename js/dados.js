@@ -42,7 +42,7 @@ const pecas = [
     curso: "Mecânica Industrial",
     data: "2026-12-01",
     horario: "08:30",
-    poster: "imagens/posters/padrao-indisponivel.jpg"
+    poster: "imagens/posters/05-o-dragao-da-maldade-contra-o-santo-guerreiro.jpeg"
   },
   {
     id: 6,

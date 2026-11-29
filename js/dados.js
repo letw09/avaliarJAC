@@ -150,6 +150,6 @@ const pecas = [
     curso: "Informática",
     data: "2026-12-04",
     horario: "08:30",
-    poster: "imagens/posters/padrao-indisponivel.jpg"
+    poster: "imagens/posters/17-capitaes-de-areia.jpg"
   }
 ];

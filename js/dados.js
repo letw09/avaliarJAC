@@ -136,12 +136,12 @@ const pecas = [
   },
   {
     id: 16,
-    nome: "Beijo no Asfalto",
+    nome: "O Beijo no Asfalto",
     periodo: "P3 ",
     curso: "Telecomunicações",
     data: "2026-12-04",
     horario: "07:30",
-    poster: "imagens/posters/padrao-indisponivel.jpg"
+    poster: "imagens/posters/16-o-beijo-no-asfalto.jpeg"
   },
   {
     id: 17,

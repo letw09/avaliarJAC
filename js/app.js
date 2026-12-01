@@ -37,7 +37,8 @@ function criarCard(peca) {
   // Ela é a média das quatro notas, calculada a partir delas.
   const avaliacao = avaliacoesDaPeca(peca.id)[0];
   const notaGeral = calcularNotaGeral(avaliacao?.notas);
-  const avaliada = notaGeral > 0;
+  // Uma avaliação com nota 0 é uma avaliação válida, então basta ela existir.
+  const avaliada = Boolean(avaliacao);
 
   const resumo = avaliada
     ? `Nota geral: ${estrelasTexto(notaGeral)} ${formatarNota(notaGeral)}/5`

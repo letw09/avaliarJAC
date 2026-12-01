@@ -1,4 +1,6 @@
 const notas = { poster: 0, atuacao: 0, cenario: 0, trama: 0 };
+// 0 é uma nota válida. Este mapa diferencia uma nota ainda não escolhida de um 0 escolhido.
+const notasDefinidas = { poster: false, atuacao: false, cenario: false, trama: false };
 let indiceEmEdicao = null;
 
 let pecaAtual = null;
@@ -25,10 +27,15 @@ function atualizarNotaGeral() {
 
 function definirNota(criterio, nota) {
   notas[criterio] = nota;
+  notasDefinidas[criterio] = true;
 
   const grupo = document.querySelector(`.estrelas[data-criterio="${criterio}"]`);
   grupo.querySelectorAll("button").forEach(botao => {
-    const marcada = Number(botao.dataset.valor) <= nota;
+    const valor = Number(botao.dataset.valor);
+    // As estrelas 1 a 5 acendem até a nota; o botão 0 só fica marcado em uma nota 0.
+    const marcada = valor === 0
+      ? nota === 0
+      : nota > 0 && valor <= nota;
     botao.setAttribute("aria-pressed", String(marcada));
   });
 
@@ -39,6 +46,14 @@ function definirNota(criterio, nota) {
 function montarEstrelas() {
   document.querySelectorAll(".estrelas[data-criterio]").forEach(grupo => {
     const criterio = grupo.dataset.criterio;
+
+    const botaoZero = criar("button", "estrelas__zero", "0");
+    botaoZero.type = "button";
+    botaoZero.dataset.valor = "0";
+    botaoZero.setAttribute("aria-label", "0 estrelas");
+    botaoZero.setAttribute("aria-pressed", "false");
+    botaoZero.addEventListener("click", () => definirNota(criterio, 0));
+    grupo.appendChild(botaoZero);
 
     for (let nota = 1; nota <= 5; nota++) {
       const botao = criar("button", "", "★");
@@ -145,11 +160,12 @@ function iniciarFormulario(peca, idPeca) {
 
     const resenha = document.getElementById("resenha").value.trim();
     const autor = document.getElementById("autor").value.trim() || "Anônimo";
-    const faltamNotas = Object.values(notas).some(nota => nota === 0);
+    // Nota 0 é permitida; só falta nota o critério que ainda não foi escolhido.
+    const faltamNotas = CRITERIOS_NOTAS.some(chave => !notasDefinidas[chave]);
 
     if (faltamNotas || resenha === "") {
       const pendencias = [];
-      if (faltamNotas) pendencias.push("dê as quatro notas");
+      if (faltamNotas) pendencias.push("dê as quatro notas (0 também vale)");
       if (resenha === "") pendencias.push("escreva uma resenha");
       avisar(`Avaliação não salva: ${pendencias.join(" e ")}.`, true);
       return;

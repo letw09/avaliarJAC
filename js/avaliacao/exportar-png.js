@@ -327,12 +327,155 @@ async function exportarAvaliacao(indiceGlobal, peca) {
   ctx.textAlign = "left";
 
   try {
-    const link = document.createElement("a");
-    link.download = nomeArquivo(avaliacao, peca);
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    avisar("Imagem da avaliação exportada.");
+    const arquivoNome = nomeArquivo(avaliacao, peca);
+    const blob = await canvasParaBlob(canvas);
+
+    if (!blob) {
+      avisar("Não foi possível gerar a imagem. Tente novamente.", true);
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+
+    // No iOS o download por link falha silenciosamente; exibimos a imagem para
+    // o usuário salvar pela folha nativa ("Salvar em Fotos/Arquivos").
+    if (precisaExportarPelaImagem()) {
+      mostrarImagemExportada(url, new File([blob], arquivoNome, { type: "image/png" }), peca.nome, canvas);
+    } else {
+      baixarBlob(url, arquivoNome);
+      avisar("Imagem da avaliação exportada.");
+    }
   } catch {
-    avisar("Não foi possível exportar. Abra a página pelo Live Server.", true);
+    avisar("Não foi possível exportar. Tente novamente.", true);
   }
+}
+
+function canvasParaBlob(canvas) {
+  return new Promise(resolve => {
+    if (typeof canvas.toBlob !== "function") {
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        const base64 = dataUrl.split(",")[1] || "";
+        const binario = atob(base64);
+        const bytes = new Uint8Array(binario.length);
+        for (let indice = 0; indice < binario.length; indice++) {
+          bytes[indice] = binario.charCodeAt(indice);
+        }
+        resolve(new Blob([bytes], { type: "image/png" }));
+      } catch {
+        resolve(null);
+      }
+      return;
+    }
+
+    canvas.toBlob(blob => resolve(blob), "image/png");
+  });
+}
+
+function pareceIOS() {
+  const ua = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function navegadorEmbutido() {
+  const ua = navigator.userAgent || "";
+  return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Line\/|Twitter/i.test(ua);
+}
+
+function precisaExportarPelaImagem() {
+  return pareceIOS() || navegadorEmbutido();
+}
+
+function baixarBlob(url, nome) {
+  const link = document.createElement("a");
+  link.download = nome;
+  link.href = url;
+  link.rel = "noopener";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // O download só termina depois; revogar antes cancelaria o arquivo.
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function podeCompartilharArquivo(arquivo) {
+  try {
+    return typeof navigator.share === "function" &&
+      typeof navigator.canShare === "function" &&
+      navigator.canShare({ files: [arquivo] });
+  } catch {
+    return false;
+  }
+}
+
+function fonteImagemExportada(canvas) {
+  try {
+    // No iOS o toque longo só oferece "Salvar Imagem" de forma confiável em data URL.
+    const dataUrl = canvas.toDataURL("image/png");
+    return dataUrl && dataUrl.length > 64 ? dataUrl : null;
+  } catch {
+    return null;
+  }
+}
+
+function mostrarImagemExportada(url, arquivo, nomePeca, canvas) {
+  const overlay = criar("div", "exportar-overlay");
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Imagem da avaliação");
+
+  const caixa = criar("div", "exportar-caixa");
+  caixa.appendChild(criar("h2", "exportar-titulo", "Sua avaliação em PNG"));
+  caixa.appendChild(criar(
+    "p",
+    "exportar-instrucao",
+    "Toque e segure a imagem abaixo e escolha “Salvar em Fotos” (ou “Salvar em Arquivos”)."
+  ));
+
+  const imagem = document.createElement("img");
+  imagem.className = "exportar-imagem";
+  imagem.alt = `Avaliação da peça ${nomePeca}`;
+  imagem.src = fonteImagemExportada(canvas) || url;
+  caixa.appendChild(imagem);
+
+  const acoes = criar("div", "exportar-acoes");
+
+  if (podeCompartilharArquivo(arquivo)) {
+    const botaoCompartilhar = criar("button", "botao", "Compartilhar/Salvar");
+    botaoCompartilhar.type = "button";
+    botaoCompartilhar.addEventListener("click", () => {
+      navigator.share({ files: [arquivo], title: "Avaliação JAC" }).catch(() => {});
+    });
+    acoes.appendChild(botaoCompartilhar);
+  }
+
+  const botaoFechar = criar("button", "botao botao--secundario", "Fechar");
+  botaoFechar.type = "button";
+  acoes.appendChild(botaoFechar);
+  caixa.appendChild(acoes);
+
+  const overflowAnterior = document.body.style.overflow;
+
+  function fechar() {
+    document.body.style.overflow = overflowAnterior;
+    overlay.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  botaoFechar.addEventListener("click", fechar);
+  overlay.addEventListener("click", evento => {
+    if (evento.target === overlay) fechar();
+  });
+
+  overlay.appendChild(caixa);
+
+  const mensagem = document.getElementById("mensagem");
+  if (mensagem) {
+    mensagem.textContent = "Imagem gerada. Toque e segure a imagem para salvar.";
+    mensagem.classList.remove("mensagem--erro");
+  }
+
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(overlay);
 }
